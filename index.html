@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request Form</title>
+<title>Request Form (Demo)</title>
 <style>
- #type:invalid { color: var(--blue); }
   :root { --blue:#4a67c4; --red:#e02a1f; --panel:#ececec; --row:#eef0f3; --line:#c5d0dd; --text:#222; }
+  #type:invalid { color: var(--blue); }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Arial, Helvetica, "Segoe UI", Tahoma, sans-serif; font-size:18px; background:#ececee; color:var(--text); line-height:1.35; }
+  body { font-family:Arial, Helvetica, "Segoe UI", Tahoma, sans-serif; font-size:18px; background:#ececee; color:var(--text); line-height:1.35; display:flex; flex-direction:column; min-height:100vh; }
+  .demo-banner { background:#ffe08a; color:#4a3500; text-align:center; font-weight:700; padding:8px 12px; font-size:.9rem; }
   .topbar { direction:ltr; display:flex; height:48px; margin-top:16px; }
   .lang { flex:0 0 130px; margin-inline-start:8px; background:#f6f6f8; border:1px solid #d6d8e0; border-right:0; color:#3f5fb5; font:inherit; font-weight:700; cursor:pointer; }
   .accent { flex:1; background:var(--blue); }
@@ -21,11 +22,10 @@
   .menu-top { position:absolute; inset-inline-end:14px; top:50%; transform:translateY(-50%); width:52px; height:40px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:var(--blue); border:0; border-radius:14px; cursor:pointer; padding:0; }
   .menu-top span { display:block; width:26px; height:5px; background:#fff; border-radius:3px; }
   @media (max-width:600px) { .brandbar { padding:0 54px; } .logo-slot { width:80px; height:38px; } .logo-slot-left { inset-inline-start:8px; } }
-  main { max-width:680px; margin:0 auto; padding:20px 0 0 22px; }
+  main { flex:1 0 auto; width:100%; max-width:680px; margin:0 auto; padding:20px 0 0 22px; }
   .card { background:#fff; border:1px solid #d8d8d8; border-radius:8px 0 0 8px; padding:22px 0 8px 25px; }
   h1 { font-size:1.4rem; margin:0 16px 32px 2px; }
   form { background:var(--panel); border-radius:8px 0 0 8px; padding:16px 0 0; }
-  .note { color:var(--red); font-size:1rem; padding:0 16px 10px 24px; }
   .row { margin:0 0 9px 24px; padding:10px 7px 12px; background:var(--row); border:1px solid var(--line); border-inline-end:0; }
   label { display:block; margin-bottom:6px; min-height:1.35em; }
   .req { color:var(--red); margin-inline-start:5px; }
@@ -48,32 +48,33 @@
   .btn-secondary { background:#f4f4e2; }
   .btn-primary { background:#f1f1f1; }
   .btn:hover { filter:brightness(.96); }
-  body { display:flex; flex-direction:column; min-height:100vh; }
-  main { flex:1 0 auto; width:100%; }
   footer { direction:ltr; margin-top:24px; background:#506bc6; }
   .ornament { height:24px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24'%3E%3Cpath fill='%23c3cdf0' d='M0 0h28v3H0zM0 21h28v2H0z'/%3E%3Cg fill='%23c3cdf0'%3E%3Cellipse cx='14' cy='7.5' rx='2.2' ry='4.5' transform='rotate(0 14 12)'/%3E%3Cellipse cx='14' cy='7.5' rx='2.2' ry='4.5' transform='rotate(60 14 12)'/%3E%3Cellipse cx='14' cy='7.5' rx='2.2' ry='4.5' transform='rotate(120 14 12)'/%3E%3Cellipse cx='14' cy='7.5' rx='2.2' ry='4.5' transform='rotate(180 14 12)'/%3E%3Cellipse cx='14' cy='7.5' rx='2.2' ry='4.5' transform='rotate(240 14 12)'/%3E%3Cellipse cx='14' cy='7.5' rx='2.2' ry='4.5' transform='rotate(300 14 12)'/%3E%3Ccircle cx='2' cy='12' r='2'/%3E%3Cellipse cx='25' cy='12' rx='3' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='14' cy='12' r='2' fill='%23506bc6'/%3E%3C/svg%3E") repeat-x; }
-  .menu { display:block; margin:11px 12px 7px; width:37px; height:29px; padding:6px 9px; background:none; border:1px solid #fff; border-radius:4px; cursor:pointer; }
+  .menu { display:block; margin:0 12px; margin-block:11px 7px; width:37px; height:29px; padding:6px 9px; background:none; border:1px solid #fff; border-radius:4px; cursor:pointer; }
   .menu span { display:block; height:3px; margin-bottom:2px; background:#fff; }
   .menu span:last-child { margin:0; }
+  .footer-panel { background:#fff; padding:6px 0; }
+  .footer-panel a { display:block; padding:12px 14px; color:#333; text-decoration:none; font-size:.95rem; }
+  .footer-panel a:hover { background:#f3f6f9; }
+  [dir="rtl"] .footer-panel { direction:rtl; }
   .results { margin-top:16px; padding-inline-end:25px; text-align:center; overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:.9rem; color:var(--blue); }
   th, td { border:1px solid #bacbdc; padding:8px 10px; text-align:center; }
   th { background:#f3f6f9; }
   td { color:#000; font-weight:700; }
-  td:first-child { color:var(--blue); font-weight:400; text-decoration:underline; }
+  td:first-child { color:var(--blue); font-weight:400; }
   td:nth-child(2) { text-transform:uppercase; }
   th .stack-word { display:block; }
-  
   @media (min-width:700px) { .results { padding-inline-end:0; } }
-  @media (max-width:600px) { .results { padding-inline-end:12px; } }
-  @media (max-width:600px) { table { font-size:.8rem; } th, td { padding:8px 4px; } }
   @media (max-width:600px) {
+    .results { padding-inline-end:12px; }
+    table { font-size:.8rem; }
+    th, td { padding:8px 4px; }
     body { font-size:16px; }
     .lang { flex-basis:92px; }
     main { padding-left:10px; }
     .card { padding-left:12px; }
     .row { margin-left:10px; }
-    .note { padding-inline-start:10px; }
     input, select, .select { width:96%; }
     .select select { width:100%; }
     .code { width:170px; height:58px; font-size:40px; }
@@ -82,7 +83,6 @@
   [dir="rtl"] .card { border-radius:0 8px 8px 0; padding:22px 25px 8px 0; }
   [dir="rtl"] form { border-radius:0 8px 8px 0; }
   [dir="rtl"] .row { margin:0 24px 9px 0; }
-  [dir="rtl"] .note { padding:0 24px 10px 16px; }
   @media (min-width:700px) {
     main, [dir="rtl"] main { padding:20px 22px 24px; }
     .card, [dir="rtl"] .card { border-radius:8px; padding:22px 25px 25px; }
@@ -90,23 +90,23 @@
     .row, [dir="rtl"] .row { margin:0 24px 9px; border-inline-end:1px solid var(--line); }
   }
   .menu-panel { background:#4a60bf; }
-.menu-item { display:flex; align-items:center; gap:10px; padding:15px 22px; color:#fff; font-weight:700; font-size:1.02rem; text-decoration:none; border-top:1px solid rgb(255 255 255 / .18); }
-.menu-panel > :first-child { border-top:0; }
-.menu-item:hover { background:rgb(255 255 255 / .08); }
-.menu-home svg { width:20px; height:20px; }
-.menu-login-head { padding:15px 22px 4px; color:#fff; font-weight:700; font-size:1.02rem; border-top:1px solid rgb(255 255 255 / .18); }
-.menu-sub { font-weight:400; padding-top:4px; }
+  .menu-item { display:flex; align-items:center; gap:10px; padding:15px 22px; color:#fff; font-weight:700; font-size:1.02rem; text-decoration:none; border-top:1px solid rgb(255 255 255 / .18); }
+  .menu-panel > :first-child { border-top:0; }
+  .menu-item:hover { background:rgb(255 255 255 / .08); }
+  .menu-home svg { width:20px; height:20px; }
+  .menu-login-head { padding:15px 22px 4px; color:#fff; font-weight:700; font-size:1.02rem; border-top:1px solid rgb(255 255 255 / .18); }
+  .menu-sub { font-weight:400; padding-top:4px; }
 </style>
 </head>
 <body>
+
 <header>
   <div class="brandbar">
-   <div class="logo-slot logo-slot-left" id="logo1"><img src="src/image/logo2.png" alt="Logo"></div>
-<div class="logo-slot logo-slot-center" id="logo2"><img src="src/image/logo1.png" alt="Logo"></div>
-    <button type="button" class="menu-top" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="logo-slot logo-slot-left" id="logo1"><img src="src/image/logo2.png" alt="Logo"></div>
+    <div class="logo-slot logo-slot-center" id="logo2"><img src="src/image/logo1.png" alt="Logo"></div>
+    <button type="button" class="menu-top" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel"><span></span><span></span><span></span></button>
   </div>
   <div class="topbar"><button type="button" class="lang" id="lang" lang="ar">العربية</button><div class="accent"></div></div>
-  
 </header>
 <nav class="menu-panel" id="menuPanel" hidden aria-label="Site menu">
   <a class="menu-item menu-home" href="#" aria-label="Home" data-i18n-aria="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
@@ -121,81 +121,81 @@
 </nav>
 <main>
   <div class="card">
-    <h1 data-i18n="title">Track Your Application </h1>
+    <h1 data-i18n="title">Track Your Application</h1>
     <form id="form" novalidate>
-     
       <div class="row">
         <label for="ref"><span data-i18n="ref">Visa Application Number</span><span class="req" aria-hidden="true">(<sup>*</sup>)</span></label>
         <input id="ref" name="ref" type="text" inputmode="numeric" maxlength="12" required>
         <p class="error" id="ref-error"></p>
       </div>
-
       <div class="row">
         <label for="doc"><span data-i18n="doc">Travel Document Number</span><span class="req" aria-hidden="true">(<sup>*</sup>)</span></label>
         <input id="doc" name="doc" type="text" autocomplete="off" required>
         <p class="error" id="doc-error"></p>
       </div>
-
       <div class="row">
         <label for="type"><span data-i18n="type">Document’s Nationality</span><span class="req" aria-hidden="true">(<sup>*</sup>)</span></label>
         <div class="select">
           <select id="type" name="type" required>
-            <option value="" data-i18n="choose">-- Select Document's Nationality -- </option>
+            <option value="" data-i18n="choose">Select an option</option>
           </select>
           <svg width="12" height="16" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6l4-4 4 4M2 10l4 4 4-4"/></svg>
         </div>
         <p class="error" id="type-error"></p>
       </div>
-
       <div class="row captcha">
-          <div class="captcha-line">
-            <div class="code" role="img" id="codeBox">
-              <span id="code" aria-hidden="true"></span>
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="4" y1="88" x2="96" y2="12" stroke="#d32f2f" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-            </div>
-            <button type="button" class="refresh" id="refresh" aria-label="Refresh code">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>
-            </button>
+        <div class="captcha-line">
+          <div class="code" role="img" id="codeBox">
+            <span id="code" aria-hidden="true"></span>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="4" y1="88" x2="96" y2="12" stroke="#d32f2f" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
           </div>
-          <div class="verify">
-            <label for="captcha"><span data-i18n="verify">Text verification</span><span class="req" aria-hidden="true">(<sup>*</sup>)</span></label>
-<input id="captcha" name="captcha" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required>            <p class="error" id="captcha-error"></p>
-          </div>
+          <button type="button" class="refresh" id="refresh" aria-label="Refresh code">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>
+          </button>
+        </div>
+        <div class="verify">
+          <label for="captcha"><span data-i18n="verify">Text verification</span><span class="req" aria-hidden="true">(<sup>*</sup>)</span></label>
+          <input id="captcha" name="captcha" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required>
+          <p class="error" id="captcha-error"></p>
+        </div>
       </div>
-
       <div class="actions">
         <button type="reset" class="btn btn-secondary" data-i18n="clear">Clear</button>
         <button type="submit" class="btn btn-primary" data-i18n="submit">Search</button>
       </div>
     </form>
-
-  <div class="results" id="results" hidden>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col"><span class="stack-word" data-i18n="refW1">Visa</span><span class="stack-word" data-i18n="refW2">Application</span><span class="stack-word" data-i18n="refW3">number</span></th>
-          <th scope="col"><span class="stack-word" data-i18n="typeW1">Travel</span><span class="stack-word" data-i18n="typeW2">Document’s</span><span class="stack-word" data-i18n="typeW3">Nationality</span></th>
-          <th scope="col"><span class="stack-word" data-i18n="docW1">Travel</span><span class="stack-word" data-i18n="docW2">Document</span><span class="stack-word" data-i18n="docW3">Number</span></th>
-          <th scope="col" data-i18n="colStatus">Status</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
+    <div class="results" id="results" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="stack-word" data-i18n="refW1">Visa</span><span class="stack-word" data-i18n="refW2">Application</span><span class="stack-word" data-i18n="refW3">number</span></th>
+            <th scope="col"><span class="stack-word" data-i18n="typeW1">Travel</span><span class="stack-word" data-i18n="typeW2">Document’s</span><span class="stack-word" data-i18n="typeW3">Nationality</span></th>
+            <th scope="col"><span class="stack-word" data-i18n="docW1">Travel</span><span class="stack-word" data-i18n="docW2">Document</span><span class="stack-word" data-i18n="docW3">Number</span></th>
+            <th scope="col" data-i18n="colStatus">Status</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
   </div>
 </main>
-
 <footer>
+  <nav class="footer-panel" id="footerPanel" hidden aria-label="Footer menu">
+    <a href="#" data-i18n="copyright">Copyright</a>
+    <a href="#" data-i18n="privacy">Privacy Policy</a>
+    <a href="#" data-i18n="disclaimer">Disclaimer</a>
+    <a href="#" data-i18n="sitemap">Sitemap</a>
+    <a href="#" data-i18n="terms">Terms and Conditions</a>
+  </nav>
   <div class="ornament" aria-hidden="true"></div>
-  <button type="button" class="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="footerPanel"><span></span><span></span><span></span></button>
 </footer>
-
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const text = {
-    en: { home: "Home", visaType: "Know your Visa Type", trackApp: "Track Your Application", shareExp: "Share Your Experience", contactUs: "Contact Us", faq: "Frequently Asked Questions", loginHead: "Login", tourist: "Tourist", proSponsor: "PRO / Sponsor",colDownload: "Download", colStatus: "Status", submitted: "Approved ", doc: "Travel Document Number", ref: "Visa Application Number", type: "Document’s Nationality", choose: "Select an option", verify: "Text verification", clear: "Clear", submit: "Search", required: "This field is required.", refW1: "Visa", refW2: "Application", refW3: "number", typeW1: "Travel", typeW2: "Document’s", typeW3: "Nationality", docW1: "Travel", docW2: "Document", docW3: "Number", refFormat: "Application number must be 12 digits, starting with 1000.", wrong: "The code does not match.", refresh: "Refresh code", codeIs: "Verification code", title: "Track Your Application" },
-    ar: { home: "الرئيسية", visaType: "تعرف على نوع التأشيرة", trackApp: "تتبع طلبك", shareExp: "شارك تجربتك", contactUs: "اتصل بنا", faq: "الأسئلة الشائعة", loginHead: "تسجيل الدخول", tourist: "سائح", proSponsor: "PRO / كفيل", colDownload: "تنزيل", colStatus: "الحالة", submitted: "تم الإرسال", doc: "رقم الوثيقة", ref: "رقم الطلب", type: "الجنسية", choose: "اختر من القائمة", note: "يرجى إدخال البيانات المطلوبة.", verify: "رمز التحقق", clear: "مسح", submit: "بحث", required: "هذا الحقل مطلوب.", refW1: "طلب", refW2: "التأشيرة", refW3: "رقم", typeW1: "وثيقة", typeW2: "السفر", typeW3: "الجنسية", docW1: "وثيقة", docW2: "السفر", docW3: "رقم", refFormat: "يجب أن يتكون الرقم المرجعي من 12 رقمًا ويبدأ بـ 1000.", wrong: "الرمز غير مطابق.", refresh: "تحديث الرمز", codeIs: "رمز التحقق", title: "حالة الطلب" }
+    en: { demo: "DEMO ONLY: not a government service. Results are not real.", home: "Home", visaType: "Know your Visa Type", trackApp: "Track Your Application", shareExp: "Share Your Experience", contactUs: "Contact Us", faq: "Frequently Asked Questions", loginHead: "Login", tourist: "Tourist", proSponsor: "PRO / Sponsor", colStatus: "Status", sample: "Demo only (not a real status)", doc: "Travel Document Number", ref: "Visa Application Number", type: "Document’s Nationality", choose: "Select an option", verify: "Text verification", clear: "Clear", submit: "Search", required: "This field is required.", refW1: "Visa", refW2: "Application", refW3: "number", typeW1: "Travel", typeW2: "Document’s", typeW3: "Nationality", docW1: "Travel", docW2: "Document", docW3: "Number", refFormat: "Application number must be 12 digits, starting with 1000.", wrong: "The code does not match.", refresh: "Refresh code", codeIs: "Verification code", title: "Track Your Application", copyright: "Copyright", privacy: "Privacy Policy", disclaimer: "Disclaimer", sitemap: "Sitemap", terms: "Terms and Conditions" },
+    ar: { demo: "نسخة تجريبية فقط: ليست خدمة حكومية. النتائج غير حقيقية.", home: "الرئيسية", visaType: "تعرف على نوع التأشيرة", trackApp: "تتبع طلبك", shareExp: "شارك تجربتك", contactUs: "اتصل بنا", faq: "الأسئلة الشائعة", loginHead: "تسجيل الدخول", tourist: "سائح", proSponsor: "PRO / كفيل", colStatus: "الحالة", sample: "تجريبي (ليست حالة حقيقية)", doc: "رقم الوثيقة", ref: "رقم الطلب", type: "الجنسية", choose: "اختر من القائمة", verify: "رمز التحقق", clear: "مسح", submit: "بحث", required: "هذا الحقل مطلوب.", refW1: "طلب", refW2: "التأشيرة", refW3: "رقم", typeW1: "وثيقة", typeW2: "السفر", typeW3: "الجنسية", docW1: "وثيقة", docW2: "السفر", docW3: "رقم", refFormat: "يجب أن يتكون الرقم المرجعي من 12 رقمًا ويبدأ بـ 1000.", wrong: "الرمز غير مطابق.", refresh: "تحديث الرمز", codeIs: "رمز التحقق", title: "حالة الطلب", copyright: "حقوق النشر", privacy: "سياسة الخصوصية", disclaimer: "إخلاء المسؤولية", sitemap: "خريطة الموقع", terms: "الشروط والأحكام" }
   };
   const form = $("form");
   let lang = "en";
@@ -220,30 +220,11 @@
     if (!record) return;
     const country = new Intl.DisplayNames([lang], { type: "region" }).of(record.type);
     const row = $("rows").insertRow();
-    [record.ref, country, record.doc, text[lang].submitted].forEach(value => {
+    [record.ref, country, record.doc, text[lang].sample].forEach(value => {
       const cell = document.createElement("bdi");
       cell.textContent = value;
       row.insertCell().append(cell);
     });
-    
-  }
-
-  function downloadRecord(record, country) {
-    const lines = [
-      `${text[lang].ref}: ${record.ref}`,
-      `${text[lang].type}: ${country}`,
-      `${text[lang].doc}: ${record.doc}`,
-      `${text[lang].colStatus}: ${text[lang].submitted}`
-    ];
-    const blob = new Blob([lines.join("\n")], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${record.ref || "application"}.txt`;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
   }
 
   function showCode() {
@@ -265,44 +246,50 @@
     const msg = $(`${id}-error`);
     msg.dataset.key = key;
     msg.textContent = key ? text[lang][key] : "";
-    if (!field) return;
     field.setAttribute("aria-invalid", Boolean(key));
     if (key) field.setAttribute("aria-describedby", msg.id);
     else field.removeAttribute("aria-describedby");
   }
 
   const clearErrors = () => ["ref", "doc", "type", "captcha"].forEach(id => setError(id, ""));
-  
 
   $("refresh").addEventListener("click", () => { newCode(); setError("captcha", ""); });
-
-  form.addEventListener("input", e => {
-    if ($(`${e.target.id}-error`)) setError(e.target.id, "");
-  });
-
+  form.addEventListener("input", e => { if ($(`${e.target.id}-error`)) setError(e.target.id, ""); });
   form.addEventListener("reset", () => { clearErrors(); newCode(); record = null; showTable(); });
 
- form.addEventListener("submit", e => {
-  e.preventDefault();
-  clearErrors();
-  const invalid = [];
-  for (const id of ["ref", "doc", "type", "captcha"]) {
-    if (!$(id).value.trim()) { setError(id, "required"); invalid.push(id); }
-  }
-  if ($("ref").value.trim() && !/^1000\d{8}$/.test($("ref").value.trim())) {
-    setError("ref", "refFormat");
-    invalid.push("ref");
-  }
-  if ($("captcha").value && $("captcha").value.trim() !== code) {
-    setError("captcha", "wrong"); invalid.push("captcha"); newCode();
-  }
-  if (invalid.length) return $(invalid[0])?.focus();
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    clearErrors();
+    const invalid = [];
+    for (const id of ["ref", "doc", "type", "captcha"]) {
+      if (!$(id).value.trim()) { setError(id, "required"); invalid.push(id); }
+    }
+    if ($("ref").value.trim() && !/^1000\d{8}$/.test($("ref").value.trim())) {
+      setError("ref", "refFormat");
+      invalid.push("ref");
+    }
+    if ($("captcha").value && $("captcha").value.trim() !== code) {
+      setError("captcha", "wrong"); invalid.push("captcha"); newCode();
+    }
+    if (invalid.length) return $(invalid[0])?.focus();
 
-  // ...rest of your submit code stays the same below this
-record = { ref: $("ref").value.trim(), doc: $("doc").value.trim(), type: $("type").value };
-showTable();
-newCode();
+    record = { ref: $("ref").value.trim(), doc: $("doc").value.trim(), type: $("type").value };
+    showTable();
+    newCode();
     $("results").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  const menuBtn = document.querySelector(".menu-top");
+  const footerBtn = document.querySelector(".menu");
+
+  function toggle(button, panel) {
+    panel.hidden = !panel.hidden;
+    button.setAttribute("aria-expanded", String(!panel.hidden));
+  }
+  menuBtn.addEventListener("click", () => toggle(menuBtn, $("menuPanel")));
+  footerBtn.addEventListener("click", () => {
+    toggle(footerBtn, $("footerPanel"));
+    if (!$("footerPanel").hidden) footerBtn.scrollIntoView({ behavior: "smooth", block: "end" });
   });
 
   $("lang").addEventListener("click", () => {
@@ -317,7 +304,7 @@ newCode();
     showTable();
     $("lang").textContent = lang === "en" ? "العربية" : "English";
     $("lang").lang = lang === "en" ? "ar" : "en";
-    document.querySelector(".menu").setAttribute("aria-label", lang === "ar" ? "القائمة" : "Menu");
+    [menuBtn, footerBtn].forEach(b => b.setAttribute("aria-label", lang === "ar" ? "القائمة" : "Menu"));
     $("refresh").setAttribute("aria-label", t.refresh);
     fillCountries();
     showCode();
@@ -325,14 +312,6 @@ newCode();
 
   fillCountries();
   showCode();
-  const menuBtn = document.querySelector(".menu-top");
-const menuPanel = document.getElementById("menuPanel");
-menuBtn.setAttribute("aria-expanded", "false");
-menuBtn.setAttribute("aria-controls", "menuPanel");
-menuBtn.addEventListener("click", () => {
-  menuPanel.hidden = !menuPanel.hidden;
-  menuBtn.setAttribute("aria-expanded", String(!menuPanel.hidden));
-});
 })();
 </script>
 </body>
