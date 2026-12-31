@@ -61,10 +61,7 @@
   td { color:#000; font-weight:700; }
   td:first-child { color:var(--blue); font-weight:400; text-decoration:underline; }
   td:nth-child(2) { text-transform:uppercase; }
-  .dl-btn { width:30px; height:30px; display:inline-grid; place-items:center; background:var(--blue); color:#fff; border:0; border-radius:50%; cursor:pointer; padding:0; }
-  .dl-btn svg { width:16px; height:16px; }
-  th .dl-head-icon { display:inline-grid; place-items:center; width:16px; height:16px; vertical-align:-3px; margin-inline-start:4px; }
-  .dl-btn:hover { filter:brightness(1.08); }
+  
   @media (min-width:700px) { .results { padding-inline-end:0; } }
   @media (max-width:600px) { .results { padding-inline-end:12px; } }
   @media (max-width:600px) { table { font-size:.8rem; } th, td { padding:8px 4px; } }
@@ -90,6 +87,13 @@
     form, [dir="rtl"] form { border-radius:8px; }
     .row, [dir="rtl"] .row { margin:0 24px 9px; border-inline-end:1px solid var(--line); }
   }
+  .menu-panel { background:#4a60bf; }
+.menu-item { display:flex; align-items:center; gap:10px; padding:15px 22px; color:#fff; font-weight:700; font-size:1.02rem; text-decoration:none; border-top:1px solid rgb(255 255 255 / .18); }
+.menu-panel > :first-child { border-top:0; }
+.menu-item:hover { background:rgb(255 255 255 / .08); }
+.menu-home svg { width:20px; height:20px; }
+.menu-login-head { padding:15px 22px 4px; color:#fff; font-weight:700; font-size:1.02rem; border-top:1px solid rgb(255 255 255 / .18); }
+.menu-sub { font-weight:400; padding-top:4px; }
 </style>
 </head>
 <body>
@@ -100,13 +104,24 @@
     <button type="button" class="menu-top" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
   <div class="topbar"><button type="button" class="lang" id="lang" lang="ar">العربية</button><div class="accent"></div></div>
+  
 </header>
-
+<nav class="menu-panel" id="menuPanel" hidden aria-label="Site menu">
+  <a class="menu-item menu-home" href="#" aria-label="Home" data-i18n-aria="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+  <a class="menu-item" href="#" data-i18n="visaType">Know your Visa Type</a>
+  <a class="menu-item" href="#" data-i18n="trackApp">Track Your Application</a>
+  <a class="menu-item" href="#" data-i18n="shareExp">Share Your Experience</a>
+  <a class="menu-item" href="#" data-i18n="contactUs">Contact Us</a>
+  <a class="menu-item" href="#" data-i18n="faq">Frequently Asked Questions</a>
+  <p class="menu-login-head" data-i18n="loginHead">Login</p>
+  <a class="menu-item menu-sub" href="#" data-i18n="tourist">Tourist</a>
+  <a class="menu-item menu-sub" href="#" data-i18n="proSponsor">PRO / Sponsor</a>
+</nav>
 <main>
   <div class="card">
-    <h1 data-i18n="title">Application </h1>
+    <h1 data-i18n="title">Track Your Application </h1>
     <form id="form" novalidate>
-      <p class="note" data-i18n="note">Either the Visa Application Number or the Passport Details are incorrect</p>
+     
       <div class="row">
         <label for="ref"><span data-i18n="ref">Visa Application Number</span><span class="req" aria-hidden="true">(<sup>*</sup>)</span></label>
         <input id="ref" name="ref" type="text" required>
@@ -161,7 +176,6 @@
           <th scope="col" data-i18n="type">Document’s Nationality</th>
           <th scope="col"><span data-i18n="doc">Travel Document Number</span><span class="req" aria-hidden="true"></span></th>
           <th scope="col" data-i18n="colStatus">Status</th>
-          <th scope="col"><span data-i18n="colDownload">Download</span><svg class="dl-head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg></th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -179,8 +193,8 @@
 (() => {
   const $ = id => document.getElementById(id);
   const text = {
-    en: { colDownload: "Download", colStatus: "Status", submitted: "records ", doc: "Travel Document Number", ref: "Visa Application Number", type: "Document’s Nationality", choose: "Select an option", note: "Either the Visa Application Number or the Passport Details are incorrect", verify: "Text verification", clear: "Clear", submit: "Search", required: "This field is required.", wrong: "The code does not match.", refresh: "Refresh code", codeIs: "Verification code", title: "Track Your Application" },
-    ar: { colDownload: "تنزيل", colStatus: "الحالة", submitted: "تم الإرسال", doc: "رقم الوثيقة", ref: "رقم الطلب", type: "الجنسية", choose: "اختر من القائمة", note: "يرجى إدخال البيانات المطلوبة.", verify: "رمز التحقق", clear: "مسح", submit: "بحث", required: "هذا الحقل مطلوب.", wrong: "الرمز غير مطابق.", refresh: "تحديث الرمز", codeIs: "رمز التحقق", title: "حالة الطلب" }
+    en: { home: "Home", visaType: "Know your Visa Type", trackApp: "Track Your Application", shareExp: "Share Your Experience", contactUs: "Contact Us", faq: "Frequently Asked Questions", loginHead: "Login", tourist: "Tourist", proSponsor: "PRO / Sponsor",colDownload: "Download", colStatus: "Status", submitted: "Approved ", doc: "Travel Document Number", ref: "Visa Application Number", type: "Document’s Nationality", choose: "Select an option", verify: "Text verification", clear: "Clear", submit: "Search", required: "This field is required.", wrong: "The code does not match.", refresh: "Refresh code", codeIs: "Verification code", title: "Track Your Application" },
+    ar: { home: "الرئيسية", visaType: "تعرف على نوع التأشيرة", trackApp: "تتبع طلبك", shareExp: "شارك تجربتك", contactUs: "اتصل بنا", faq: "الأسئلة الشائعة", loginHead: "تسجيل الدخول", tourist: "سائح", proSponsor: "PRO / كفيل", colDownload: "تنزيل", colStatus: "الحالة", submitted: "تم الإرسال", doc: "رقم الوثيقة", ref: "رقم الطلب", type: "الجنسية", choose: "اختر من القائمة", note: "يرجى إدخال البيانات المطلوبة.", verify: "رمز التحقق", clear: "مسح", submit: "بحث", required: "هذا الحقل مطلوب.", wrong: "الرمز غير مطابق.", refresh: "تحديث الرمز", codeIs: "رمز التحقق", title: "حالة الطلب" }
   };
   const form = $("form");
   let lang = "en";
@@ -298,6 +312,7 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = t.title;
     document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t[el.dataset.i18n]);
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
     document.querySelectorAll(".error").forEach(el => { if (el.dataset.key) el.textContent = t[el.dataset.key]; });
     showTable();
     $("lang").textContent = lang === "en" ? "العربية" : "English";
@@ -310,6 +325,14 @@
 
   fillCountries();
   showCode();
+  const menuBtn = document.querySelector(".menu-top");
+const menuPanel = document.getElementById("menuPanel");
+menuBtn.setAttribute("aria-expanded", "false");
+menuBtn.setAttribute("aria-controls", "menuPanel");
+menuBtn.addEventListener("click", () => {
+  menuPanel.hidden = !menuPanel.hidden;
+  menuBtn.setAttribute("aria-expanded", String(!menuPanel.hidden));
+});
 })();
 </script>
 </body>
