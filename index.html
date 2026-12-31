@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request Form</title>
 <style>
+ #type:invalid { color: var(--blue); }
   :root { --blue:#4a67c4; --red:#e02a1f; --panel:#ececec; --row:#eef0f3; --line:#c5d0dd; --text:#222; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:Arial, Helvetica, "Segoe UI", Tahoma, sans-serif; font-size:18px; background:#ececee; color:var(--text); line-height:1.35; }
@@ -124,7 +125,7 @@
      
       <div class="row">
         <label for="ref"><span data-i18n="ref">Visa Application Number</span><span class="req" aria-hidden="true">(<sup>*</sup>)</span></label>
-        <input id="ref" name="ref" type="text" required>
+        <input id="ref" name="ref" type="text" inputmode="numeric" maxlength="12" required>
         <p class="error" id="ref-error"></p>
       </div>
 
@@ -157,8 +158,7 @@
           </div>
           <div class="verify">
             <label for="captcha"><span data-i18n="verify">Text verification</span><span class="req" aria-hidden="true">(<sup>*</sup>)</span></label>
-            <input id="captcha" name="captcha" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required>
-            <p class="error" id="captcha-error"></p>
+<input id="captcha" name="captcha" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required>            <p class="error" id="captcha-error"></p>
           </div>
       </div>
 
@@ -172,7 +172,7 @@
     <table>
       <thead>
         <tr>
-          <th scope="col" data-i18n="ref">Application number</th>
+          <th scope="col" data-i18n="ref"> Visa Application number</th>
           <th scope="col" data-i18n="type">Document’s Nationality</th>
           <th scope="col"><span data-i18n="doc">Travel Document Number</span><span class="req" aria-hidden="true"></span></th>
           <th scope="col" data-i18n="colStatus">Status</th>
@@ -193,8 +193,8 @@
 (() => {
   const $ = id => document.getElementById(id);
   const text = {
-    en: { home: "Home", visaType: "Know your Visa Type", trackApp: "Track Your Application", shareExp: "Share Your Experience", contactUs: "Contact Us", faq: "Frequently Asked Questions", loginHead: "Login", tourist: "Tourist", proSponsor: "PRO / Sponsor",colDownload: "Download", colStatus: "Status", submitted: "Approved ", doc: "Travel Document Number", ref: "Visa Application Number", type: "Document’s Nationality", choose: "Select an option", verify: "Text verification", clear: "Clear", submit: "Search", required: "This field is required.", wrong: "The code does not match.", refresh: "Refresh code", codeIs: "Verification code", title: "Track Your Application" },
-    ar: { home: "الرئيسية", visaType: "تعرف على نوع التأشيرة", trackApp: "تتبع طلبك", shareExp: "شارك تجربتك", contactUs: "اتصل بنا", faq: "الأسئلة الشائعة", loginHead: "تسجيل الدخول", tourist: "سائح", proSponsor: "PRO / كفيل", colDownload: "تنزيل", colStatus: "الحالة", submitted: "تم الإرسال", doc: "رقم الوثيقة", ref: "رقم الطلب", type: "الجنسية", choose: "اختر من القائمة", note: "يرجى إدخال البيانات المطلوبة.", verify: "رمز التحقق", clear: "مسح", submit: "بحث", required: "هذا الحقل مطلوب.", wrong: "الرمز غير مطابق.", refresh: "تحديث الرمز", codeIs: "رمز التحقق", title: "حالة الطلب" }
+    en: { home: "Home", visaType: "Know your Visa Type", trackApp: "Track Your Application", shareExp: "Share Your Experience", contactUs: "Contact Us", faq: "Frequently Asked Questions", loginHead: "Login", tourist: "Tourist", proSponsor: "PRO / Sponsor",colDownload: "Download", colStatus: "Status", submitted: "Approved ", doc: "Travel Document Number", ref: "Visa Application Number", type: "Document’s Nationality", choose: "Select an option", verify: "Text verification", clear: "Clear", submit: "Search", required: "This field is required.", refFormat: "Application number must be 12 digits, starting with 1000.", wrong: "The code does not match.", refresh: "Refresh code", codeIs: "Verification code", title: "Track Your Application" },
+    ar: { home: "الرئيسية", visaType: "تعرف على نوع التأشيرة", trackApp: "تتبع طلبك", shareExp: "شارك تجربتك", contactUs: "اتصل بنا", faq: "الأسئلة الشائعة", loginHead: "تسجيل الدخول", tourist: "سائح", proSponsor: "PRO / كفيل", colDownload: "تنزيل", colStatus: "الحالة", submitted: "تم الإرسال", doc: "رقم الوثيقة", ref: "رقم الطلب", type: "الجنسية", choose: "اختر من القائمة", note: "يرجى إدخال البيانات المطلوبة.", verify: "رمز التحقق", clear: "مسح", submit: "بحث", required: "هذا الحقل مطلوب.", refFormat: "يجب أن يتكون الرقم المرجعي من 12 رقمًا ويبدأ بـ 1000.", wrong: "الرمز غير مطابق.", refresh: "تحديث الرمز", codeIs: "رمز التحقق", title: "حالة الطلب" }
   };
   const form = $("form");
   let lang = "en";
@@ -224,14 +224,7 @@
       cell.textContent = value;
       row.insertCell().append(cell);
     });
-    const dlCell = row.insertCell();
-    const dlBtn = document.createElement("button");
-    dlBtn.type = "button";
-    dlBtn.className = "dl-btn";
-    dlBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>';
-    dlBtn.setAttribute("aria-label", text[lang].colDownload);
-    dlBtn.addEventListener("click", () => downloadRecord(record, country));
-    dlCell.append(dlBtn);
+    
   }
 
   function downloadRecord(record, country) {
@@ -277,6 +270,7 @@
   }
 
   const clearErrors = () => ["ref", "doc", "type", "captcha"].forEach(id => setError(id, ""));
+  
 
   $("refresh").addEventListener("click", () => { newCode(); setError("captcha", ""); });
 
@@ -286,22 +280,26 @@
 
   form.addEventListener("reset", () => { clearErrors(); newCode(); record = null; showTable(); });
 
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    clearErrors();
-    const invalid = [];
-    for (const id of ["ref", "doc", "type", "captcha"]) {
-      if (!$(id).value.trim()) { setError(id, "required"); invalid.push(id); }
-    }
-    if ($("captcha").value && $("captcha").value.trim() !== code) {
-      setError("captcha", "wrong"); invalid.push("captcha"); newCode();
-    }
-    if (invalid.length) return $(invalid[0]).focus();
+ form.addEventListener("submit", e => {
+  e.preventDefault();
+  clearErrors();
+  const invalid = [];
+  for (const id of ["ref", "doc", "type", "captcha"]) {
+    if (!$(id).value.trim()) { setError(id, "required"); invalid.push(id); }
+  }
+  if ($("ref").value.trim() && !/^1000\d{8}$/.test($("ref").value.trim())) {
+    setError("ref", "refFormat");
+    invalid.push("ref");
+  }
+  if ($("captcha").value && $("captcha").value.trim() !== code) {
+    setError("captcha", "wrong"); invalid.push("captcha"); newCode();
+  }
+  if (invalid.length) return $(invalid[0]).focus();
 
-    // Send the data to your backend here: new FormData(form)
-    record = { ref: $("ref").value.trim(), doc: $("doc").value.trim(), type: $("type").value };
-    showTable();
-    newCode();
+  // ...rest of your submit code stays the same below this
+record = { ref: $("ref").value.trim(), doc: $("doc").value.trim(), type: $("type").value };
+showTable();
+newCode();
     $("results").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
