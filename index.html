@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request Form (Demo)</title>
+<title>Track Your Application</title>
 <style>
   :root { --blue:#4a67c4; --red:#e02a1f; --panel:#ececec; --row:#eef0f3; --line:#c5d0dd; --text:#222; }
   #type:invalid { color: var(--blue); }
@@ -61,7 +61,7 @@
   table { width:100%; border-collapse:collapse; font-size:.9rem; color:var(--blue); }
   th, td { border:1px solid #bacbdc; padding:8px 10px; text-align:center; }
   th { background:#f3f6f9; }
-  td { color:#000; font-weight:700; }
+  td { color:#000; font-weight:400; }
   td:first-child { color:var(--blue); font-weight:400; }
   td:nth-child(2) { text-transform:uppercase; }
   th .stack-word { display:block; }
@@ -194,7 +194,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const text = {
-    en: { demo: "DEMO ONLY: not a government service. Results are not real.", home: "Home", visaType: "Know your Visa Type", trackApp: "Track Your Application", shareExp: "Share Your Experience", contactUs: "Contact Us", faq: "Frequently Asked Questions", loginHead: "Login", tourist: "Tourist", proSponsor: "PRO / Sponsor", colStatus: "Status", sample: "Demo only (not a real status)", doc: "Travel Document Number", ref: "Visa Application Number", type: "Document’s Nationality", choose: "Select an option", verify: "Text verification", clear: "Clear", submit: "Search", required: "This field is required.", refW1: "Visa", refW2: "Application", refW3: "number", typeW1: "Travel", typeW2: "Document’s", typeW3: "Nationality", docW1: "Travel", docW2: "Document", docW3: "Number", refFormat: "Application number must be 12 digits, starting with 1000.", wrong: "The code does not match.", refresh: "Refresh code", codeIs: "Verification code", title: "Track Your Application", copyright: "Copyright", privacy: "Privacy Policy", disclaimer: "Disclaimer", sitemap: "Sitemap", terms: "Terms and Conditions" },
+    en: { demo: "DEMO ONLY: not a government service. Results are not real.", home: "Home", visaType: "Know your Visa Type", trackApp: "Track Your Application", shareExp: "Share Your Experience", contactUs: "Contact Us", faq: "Frequently Asked Questions", loginHead: "Login", tourist: "Tourist", proSponsor: "PRO / Sponsor", colStatus: "Status", sample: "Approved", doc: "Travel Document Number", ref: "Visa Application Number", type: "Document’s Nationality", choose: "Select an option", verify: "Text verification", clear: "Clear", submit: "Search", required: "This field is required.", refW1: "Visa", refW2: "Application", refW3: "number", typeW1: "Travel", typeW2: "Document’s", typeW3: "Nationality", docW1: "Travel", docW2: "Document", docW3: "Number", refFormat: "Application number must be 12 digits, starting with 1000.", wrong: "The code does not match.", refresh: "Refresh code", codeIs: "Verification code", title: "Track Your Application", copyright: "Copyright", privacy: "Privacy Policy", disclaimer: "Disclaimer", sitemap: "Sitemap", terms: "Terms and Conditions" },
     ar: { demo: "نسخة تجريبية فقط: ليست خدمة حكومية. النتائج غير حقيقية.", home: "الرئيسية", visaType: "تعرف على نوع التأشيرة", trackApp: "تتبع طلبك", shareExp: "شارك تجربتك", contactUs: "اتصل بنا", faq: "الأسئلة الشائعة", loginHead: "تسجيل الدخول", tourist: "سائح", proSponsor: "PRO / كفيل", colStatus: "الحالة", sample: "تجريبي (ليست حالة حقيقية)", doc: "رقم الوثيقة", ref: "رقم الطلب", type: "الجنسية", choose: "اختر من القائمة", verify: "رمز التحقق", clear: "مسح", submit: "بحث", required: "هذا الحقل مطلوب.", refW1: "طلب", refW2: "التأشيرة", refW3: "رقم", typeW1: "وثيقة", typeW2: "السفر", typeW3: "الجنسية", docW1: "وثيقة", docW2: "السفر", docW3: "رقم", refFormat: "يجب أن يتكون الرقم المرجعي من 12 رقمًا ويبدأ بـ 1000.", wrong: "الرمز غير مطابق.", refresh: "تحديث الرمز", codeIs: "رمز التحقق", title: "حالة الطلب", copyright: "حقوق النشر", privacy: "سياسة الخصوصية", disclaimer: "إخلاء المسؤولية", sitemap: "خريطة الموقع", terms: "الشروط والأحكام" }
   };
   const form = $("form");
@@ -232,14 +232,20 @@
     $("codeBox").setAttribute("aria-label", `${text[lang].codeIs}: ${code.split("").join(" ")}`);
   }
 
-  function newCode() {
-    let next;
-    do next = String(Math.floor(Math.random() * 10000)).padStart(4, "0");
-    while (next === code);
-    code = next;
-    $("captcha").value = "";
-    showCode();
-  }
+ let codeTimer;
+
+function newCode() {
+  let next;
+  do next = String(Math.floor(Math.random() * 10000)).padStart(4, "0");
+  while (next === code);
+  code = next;
+  $("captcha").value = "";
+  showCode();
+
+  // restart the 25-second countdown
+  clearTimeout(codeTimer);
+  codeTimer = setTimeout(newCode, 25000);
+}
 
   function setError(id, key) {
     const field = $(id);
@@ -307,11 +313,11 @@
     [menuBtn, footerBtn].forEach(b => b.setAttribute("aria-label", lang === "ar" ? "القائمة" : "Menu"));
     $("refresh").setAttribute("aria-label", t.refresh);
     fillCountries();
-    showCode();
+    newCode();
   });
 
-  fillCountries();
-  showCode();
+ fillCountries();
+ newCode();
 })();
 </script>
 </body>
